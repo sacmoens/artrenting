@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Art Finance Studio — B2B Kunstfinanciering</title>
+  <style>
+    :root {
+      --bg: #f5f3ef;
+      --card: #ffffff;
+      --ink: #18181b;
+      --muted: #52525b;
+      --line: #e4e4e7;
+      --accent: #1e293b;
+      --accent-soft: #f1f5f9;
+      --gold: #9a6b26;
+      --gold-soft: #fef9ee;
+      --ok: #166534;
+      --ok-soft: #dcfce7;
+      --warn: #92400e;
+      --warn-soft: #fef3c7;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .tabs {
+      display: inline-flex;
+      background: #e7e5e0;
+      padding: 4px;
+      border-radius: 10px;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      border: 0;
+      background: transparent;
+      padding: 9px 15px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+
+    .card + .card { margin-top: 16px; }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .field { margin-bottom: 14px; }
+
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .field label span.val-hint {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    input[type="number"], input[type="text"], input[type="date"], select, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--ink);
+      background: #fff;
+    }
+
+    textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid #cbd5e1;
+      border-color: var(--accent);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .segmented-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .seg-btn {
+      padding: 8px 6px;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    .seg-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 600px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+
+    .kpi {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      background: #fafafa;
+    }
+
+    .kpi.highlight {
+      background: var(--gold-soft);
+      border-color: #ebd5a7;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .kpi-value {
+      font-size: 22px;
+      font-weight: 800;
+      margin: 4px 0 2px;
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .badge-ok { background: var(--ok-soft); color: var(--ok); }
+    .badge-warn { background: var(--warn-soft); color: var(--warn); }
+
+    .note {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--accent-soft);
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+
+    .note.warn {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    th {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    td.num, th.num { text-align: right; }
+
+    tr.active-term td {
+      background: var(--gold-soft);
+      font-weight: 700;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn {
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .btn.gold {
+      background: var(--gold);
+      color: #fff;
+      border-color: var(--gold);
+    }
+
+    .copied-msg {
+      font-size: 12px;
+      color: var(--ok);
+      font-weight: 600;
+      align-self: center;
+    }
+
+    /* Signable Contract Preview */
+    .contract-paper {
+      background: #ffffff;
+      border: 1px solid #d4d4d8;
+      border-radius: 10px;
+      padding: 36px 40px;
+      color: #18181b;
+      font-size: 13px;
+      line-height: 1.55;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+    }
+
+    .contract-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid #18181b;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      gap: 16px;
+    }
+
+    .contract-doc-type {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .contract-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin: 3px 0 2px;
+    }
+
+    .contract-h2 {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin: 18px 0 7px;
+      padding-bottom: 3px;
+      border-bottom: 1px solid #e4e4e7;
+    }
+
+    .parties-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 10px 0 14px;
+    }
+
+    @media (max-width: 700px) {
+      .parties-box { grid-template-columns: 1fr; }
+      .contract-paper { padding: 20px 18px; }
+    }
+
+    .party-card {
+      border: 1px solid #e4e4e7;
+      border-radius: 8px;
+      padding: 11px 13px;
+      background: #fafafa;
+    }
+
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px;
+      font-size: 12.5px;
+    }
+
+    .summary-table th, .summary-table td {
+      border: 1px solid #d4d4d8;
+      padding: 7px 10px;
+    }
+
+    .summary-table th {
+      background: #f4f4f5;
+      color: #18181b;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .sig-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 24px;
+      page-break-inside: avoid;
+    }
+
+    @media (max-width: 700px) {
+      .sig-grid { grid-template-columns: 1fr; }
+    }
+
+    .sig-box {
+      border: 1px solid #d4d4d8;
+      border-radius: 8px;
+      padding: 14px;
+      background: #fcfcfc;
+    }
+
+    .sig-line {
+      border-bottom: 1px solid #52525b;
+      height: 44px;
+      margin: 10px 0 6px;
+    }
+
+    canvas {
+      width: 100%;
+      height: 250px;
+      display: block;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .no-print, header .tabs, .grid-2 > div:first-child {
+        display: none !important;
+      }
+      .wrap {
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+      .grid-2 {
+        display: block !important;
+      }
+      .card {
+        border: 0 !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+      .contract-paper {
+        border: 0 !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+    }
+
+    /* Premium atelier theme */
+    :root {
+      --bg: #f2efe9; --card: #fffdfa; --ink: #20201e; --muted: #716d65;
+      --line: #e5dfd4; --accent: #242d29; --accent-soft: #edf0ec;
+      --gold: #a17b45; --gold-soft: #f6f0e5; --ok: #315b47; --ok-soft: #e8f0e9;
+      --warn: #8a5726; --warn-soft: #fbf0df;
+    }
+    body { font-family: Georgia, "Times New Roman", serif; background: radial-gradient(circle at 85% 0%, #fbf8f1 0, var(--bg) 42%); }
+    .wrap { max-width: 1320px; padding-top: 34px; }
+    header { border-bottom-color: #d9d0c2; margin-bottom: 28px; }
+    h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(26px, 3vw, 38px); font-weight: 500; letter-spacing: -.035em; }
+    .subtitle, .field, button, input, select, textarea, table, .kpi-label, .kpi-sub, .note, .badge, .contract-paper { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .eyebrow { letter-spacing: .19em; color: #947044; }
+    .tabs { background: #e8e2d8; border-radius: 999px; padding: 5px; }
+    .tab-btn { border-radius: 999px; padding: 10px 17px; }
+    .tab-btn.active { box-shadow: 0 2px 8px rgba(38,32,24,.10); }
+    .card { background: rgba(255,253,250,.96); border-color: #e2dbcf; border-radius: 17px; padding: 23px; box-shadow: 0 8px 26px rgba(54,44,31,.045); }
+    .card-title { font-family: Georgia, "Times New Roman", serif; font-size: 19px; font-weight: 500; }
+    .field label { color: #6f6a61; }
+    input[type="number"], input[type="text"], input[type="date"], select, textarea { border-color: #ddd5c8; border-radius: 9px; background: #fffefa; }
+    input:focus, select:focus, textarea:focus { outline: 2px solid #d6c6a9; border-color: #a17b45; }
+    .seg-btn { border-color: #e2dbcf; }
+    .seg-btn.active, .btn.primary { background: #28332d; border-color: #28332d; }
+    .btn.gold { background: #987342; border-color: #987342; }
+    .kpi { background: #fbf9f4; border-color: #e8e0d4; }
+    .kpi.highlight { background: #f6f0e5; border-color: #e6d5b7; }
+    .kpi-value { font-family: Georgia, "Times New Roman", serif; font-size: 25px; font-weight: 500; }
+    .contract-paper { border-color: #ddd5c8; border-radius: 3px; box-shadow: 0 10px 35px rgba(54,44,31,.08); }
+    .note { line-height: 1.55; }
+    .actions .btn { border-radius: 999px; padding: 11px 17px; }
+    @media (max-width: 650px) { .wrap { padding: 18px 12px 40px; } .card { padding: 17px; } .tabs { width: 100%; } .tab-btn { flex: 1 1 auto; } }
+    @media print { body { background: #fff !important; } .contract-paper { box-shadow: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="no-print">
+      <div>
+        <div class="eyebrow">Atelier &amp; Management · Private Art Finance</div>
+        <h1>Art Finance Studio</h1>
+        <p class="subtitle">Een verfijnde werkruimte voor B2B-kunstfinanciering, offertes en contractvoorstellen.</p>
+      </div>
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="offerte">1. Offerte &amp; Rentevoet</button>
+        <button class="tab-btn" data-tab="contract">2. Ondertekenbaar Document</button>
+        <button class="tab-btn" data-tab="portfolio">3. 10-Werken Portefeuille</button>
+      </div>
+    </header>
+
+    <!-- TAB 1: OFFERTE & RENTEVOET -->
+    <section id="tab-offerte" class="tab-panel active">
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="card-title">Parameters kunstwerk &amp; renting</h2>
+
+          <div class="field">
+            <label for="artTitle">Titel / omschrijving kunstwerk</label>
+            <input type="text" id="artTitle" value="Origineel werk — reeks 2026 (120 × 100 cm)" />
+          </div>
+
+          <div class="field">
+            <label for="artPrice">Verkoopwaarde kunstwerk (€ excl. btw)</label>
+            <input type="number" id="artPrice" value="5000" min="500" step="100" />
+          </div>
+
+          <div class="field">
+            <label>Looptijd (maanden)</label>
+            <div class="segmented" id="termButtons">
+              <button type="button" class="seg-btn" data-months="12">12m</button>
+              <button type="button" class="seg-btn" data-months="18">18m</button>
+              <button type="button" class="seg-btn active" data-months="24">24m</button>
+              <button type="button" class="seg-btn" data-months="36">36m</button>
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="downPct">Eerste verhoogde factuur (%)</label>
+              <input type="number" id="downPct" value="20" min="0" max="70" step="1" />
+            </div>
+            <div class="field">
+              <label for="buyoutPct">Aankoopoptie / restwaarde (%)</label>
+              <input type="number" id="buyoutPct" value="16" min="0" max="60" step="1" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Berekening financieringsvergoeding</label>
+            <div class="segmented-2" id="rateModeButtons">
+              <button type="button" class="seg-btn active" data-mode="apr">Jaarlijkse rentevoet (% / jr)</button>
+              <button type="button" class="seg-btn" data-mode="flat">Vast bedrag (€ / mnd)</button>
+            </div>
+          </div>
+
+          <div class="row-2" id="aprInputGroup">
+            <div class="field">
+              <label for="annualRate">Rentevoet (% / jaar op saldo)</label>
+              <input type="number" id="annualRate" value="8.0" min="0" max="35" step="0.5" />
+            </div>
+            <div class="field">
+              <label for="insMonthly">Verzekering (€ / maand)</label>
+              <input type="number" id="insMonthly" value="15" min="0" max="500" step="1" />
+            </div>
+          </div>
+
+          <div class="row-2" id="flatInputGroup" style="display:none;">
+            <div class="field">
+              <label for="feeMonthly">Vaste financieringsvergoeding (€ / mnd)</label>
+              <input type="number" id="feeMonthly" value="22" min="0" max="1000" step="1" />
+            </div>
+            <div class="field">
+              <label for="insMonthlyFlat">Verzekering (€ / maand)</label>
+              <input type="number" id="insMonthlyFlat" value="15" min="0" max="500" step="1" />
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="vatRate">Btw-tarief (%)</label>
+              <select id="vatRate">
+                <option value="6">6% (alleen indien wettelijk toepasselijk)</option>
+                <option value="21" selected>21% (standaard / dienstverlening)</option>
+                <option value="0">0% (alleen met geldige rechtsgrond)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="exitMonth">Vroegtijdige teruggave na (mnd)</label>
+              <input type="number" id="exitMonth" value="12" min="1" max="36" step="1" />
+            </div>
+          </div>
+
+          <div id="rentingRuleBadge"></div>
+          <div class="note">
+            <strong>Tip:</strong> Een aankoopoptie boven 15% kan relevant zijn voor het onderscheid met leasing op de balans, maar bepaalt op zichzelf niet de volledige juridische of boekhoudkundige kwalificatie. Ook de kapitaalwedersamenstelling en contractvoorwaarden tellen mee. Het btw-tarief op huurtermijnen is niet automatisch hetzelfde als dat op de verkoop van een kunstwerk.
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <h2 class="card-title">
+              <span>Resultaat voor klant &amp; atelier</span>
+              <span id="rateSummaryBadge" class="badge badge-ok"></span>
+            </h2>
+
+            <div class="kpi-grid">
+              <div class="kpi highlight">
+                <div class="kpi-label">Maandfactuur (excl. btw)</div>
+                <div class="kpi-value" id="kpiMonthlyEx">€ 0</div>
+                <div class="kpi-sub" id="kpiMonthlyInc">Incl. btw: € 0 / maand</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-label">Eerste verhoogde factuur</div>
+                <div class="kpi-value" id="kpiDown">€ 0</div>
+                <div class="kpi-sub" id="kpiDownSub">Bij levering / start</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-label">Aankoopoptie op einde</div>
+                <div class="kpi-value" id="kpiBuyout">€ 0</div>
+                <div class="kpi-sub" id="kpiBuyoutSub">Na X maanden</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-label">Totale opbrengst &amp; impliciete rente</div>
+                <div class="kpi-value" id="kpiTotal">€ 0</div>
+                <div class="kpi-sub" id="kpiExtra">Meeropbrengst t.o.v. directe verkoop</div>
+              </div>
+            </div>
+
+            <table>
+              <thead>
+                <tr>
+                  <th>Onderdeel</th>
+                  <th class="num">Bedrag (excl. btw)</th>
+                  <th>Toelichting</th>
+                </tr>
+              </thead>
+              <tbody id="breakdownBody"></tbody>
+            </table>
+
+            <div class="actions">
+              <button type="button" class="btn gold" id="goSignBtn">Maak ondertekenbaar document →</button>
+              <button type="button" class="btn primary" id="copyQuoteBtn">Kopieer klantofferte</button>
+              <span class="copied-msg" id="copiedMsg"></span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">Vergelijking per looptijd (zelfde rentevoet/marge)</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th>Looptijd</th>
+                  <th class="num">Voorschot</th>
+                  <th class="num">Maandbedrag</th>
+                  <th class="num">Optie einde</th>
+                  <th class="num">Totaal (excl. btw)</th>
+                  <th class="num">Verschil vs. koop</th>
+                </tr>
+              </thead>
+              <tbody id="compareBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ONDERTEKENBAAR DOCUMENT -->
+    <section id="tab-contract" class="tab-panel">
+      <div class="grid-2">
+        <div class="card no-print">
+          <h2 class="card-title">Gegevens voor ondertekening</h2>
+
+          <div class="field">
+            <label for="docType">Type document</label>
+            <select id="docType">
+              <option value="OVEREENKOMST FINANCIËLE RENTING KUNSTWERK (B2B)" selected>Overeenkomst Financiële Renting (B2B)</option>
+              <option value="BINDENDE OFFERTE &amp; RENTINGVOORSTEL (B2B)">Bindende Offerte &amp; Rentingvoorstel (B2B)</option>
+            </select>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="docRef">Referentie / nummer</label>
+              <input type="text" id="docRef" value="RENT-2026-001" />
+            </div>
+            <div class="field">
+              <label for="docDate">Datum document</label>
+              <input type="date" id="docDate" value="2026-12-01" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="docPlace">Plaats van ondertekening</label>
+            <input type="text" id="docPlace" value="Dendermonde" />
+          </div>
+
+          <hr style="border:0; border-top:1px solid var(--line); margin:14px 0;" />
+          <div style="font-size:12px; font-weight:700; color:var(--muted); margin-bottom:8px; text-transform:uppercase;">Verhuurder / Kunstenaarsatelier</div>
+
+          <div class="field">
+            <label for="artistName">Naam kunstenares &amp; atelier</label>
+            <input type="text" id="artistName" value="[Naam Kunstenares] — Atelier [Ateliernaam]" />
+          </div>
+          <div class="field">
+            <label for="managerName">Beheerder / contactpersoon</label>
+            <input type="text" id="managerName" value="[Voornaam Achternaam], Manager" />
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="sellerVat">Ondernemingsnr. / btw</label>
+              <input type="text" id="sellerVat" value="BE 0XXX.XXX.XXX" />
+            </div>
+            <div class="field">
+              <label for="sellerIban">IBAN rekening</label>
+              <input type="text" id="sellerIban" value="BE00 0000 0000 0000" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="sellerAddr">Adres &amp; e-mail / telefoon</label>
+            <input type="text" id="sellerAddr" value="[Straat + nr, Postcode Gemeente] • [e-mail] • [telefoon]" />
+          </div>
+
+          <hr style="border:0; border-top:1px solid var(--line); margin:14px 0;" />
+          <div style="font-size:12px; font-weight:700; color:var(--muted); margin-bottom:8px; text-transform:uppercase;">Klant (Vennootschap)</div>
+
+          <div class="field">
+            <label for="clientCompany">Naam vennootschap</label>
+            <input type="text" id="clientCompany" value="[Naam Vennootschap BV / NV]" />
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="clientVat">Ondernemingsnr. / btw</label>
+              <input type="text" id="clientVat" value="BE 0YYY.YYY.YYY" />
+            </div>
+            <div class="field">
+              <label for="clientSigner">Vertegenwoordigd door</label>
+              <input type="text" id="clientSigner" value="[Naam + functie bestuurder]" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="clientAddr">Maatschappelijke zetel &amp; leveradres</label>
+            <input type="text" id="clientAddr" value="[Straat + nr, Postcode Gemeente]" />
+          </div>
+          <div class="field">
+            <label for="courtDistrict">Bevoegde rechtbank</label>
+            <input type="text" id="courtDistrict" value="Ondernemingsrechtbank Gent, afdeling Dendermonde" />
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn primary" id="printPdfBtn">Exporteer als PDF / Druk af</button>
+            <button type="button" class="btn" id="downloadHtmlDocBtn">Download ondertekenbaar bestand (.html)</button>
+            <button type="button" class="btn" id="copyContractTextBtn">Kopieer platte tekst</button>
+          </div>
+          <div class="note">
+            <strong>Tip voor export:</strong> Klik op <em>Exporteer als PDF / Druk af</em> en kies <em>Opslaan als pdf</em> (of download het <code>.html</code>-bestand om digitaal/fysiek te laten ondertekenen).
+          </div>
+        </div>
+
+        <div>
+          <div class="contract-paper" id="contractPaper"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 10-WERKEN PORTEFEUILLE -->
+    <section id="tab-portfolio" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="card-title">Portefeuille-instellingen (10 werken)</h2>
+
+          <div class="field">
+            <label for="portCount">Aantal werken in batch</label>
+            <input type="number" id="portCount" value="10" min="1" max="100" step="1" />
+          </div>
+
+          <div class="field">
+            <label for="portPrice">Gemiddelde waarde per werk (€ excl. btw)</label>
+            <input type="number" id="portPrice" value="5000" min="500" step="100" />
+          </div>
+
+          <div class="field">
+            <label for="portMonths">Looptijd (maanden)</label>
+            <select id="portMonths">
+              <option value="12">12 maanden</option>
+              <option value="18">18 maanden</option>
+              <option value="24" selected>24 maanden</option>
+              <option value="36">36 maanden</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="portRate">Rentevoet (% / jaar op saldo)</label>
+            <input type="number" id="portRate" value="8.0" min="0" max="35" step="0.5" />
+          </div>
+
+          <div class="field">
+            <label for="portBuyouts">Aantal werken dat aan het einde wordt aangekocht</label>
+            <input type="number" id="portBuyouts" value="7" min="0" max="100" step="1" />
+          </div>
+
+          <div class="field">
+            <label for="portReturned">Aantal werken dat na 12 mnd wordt teruggegeven</label>
+            <input type="number" id="portReturned" value="3" min="0" max="100" step="1" />
+          </div>
+
+          <div class="note" id="portNote"></div>
+        </div>
+
+        <div>
+          <div class="card">
+            <h2 class="card-title">Geprojecteerde portefeuille-opbrengst</h2>
+            <div class="kpi-grid">
+              <div class="kpi highlight">
+                <div class="kpi-label">Eerste facturen (dag 1)</div>
+                <div class="kpi-value" id="pDay1">€ 0</div>
+                <div class="kpi-sub">Eerste betaling bij start</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-label">Maandelijkse instroom (start)</div>
+                <div class="kpi-value" id="pMonthly">€ 0 / mnd</div>
+                <div class="kpi-sub" id="pMonthlySub">Alle werken actief</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-label">Aankoopopties op einde</div>
+                <div class="kpi-value" id="pBuyoutTot">€ 0</div>
+                <div class="kpi-sub" id="pBuyoutSub">Bij overname werken</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-label">Totale kasinstroom scenario</div>
+                <div class="kpi-value" id="pGrandTot">€ 0</div>
+                <div class="kpi-sub" id="pReturnedInfo">Werken retour: 0</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">Maandelijkse kasinstroom over tijd (€ excl. btw)</h2>
+            <canvas id="cashChart" width="700" height="250"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const escapeHTML = (value) => String(value ?? "").replace(/[&<>"']/g, (ch) => ({"&":"&amp;", "<":"&lt;", ">":"&gt;", "\"":"&quot;", "'":"&#39;"}[ch]));
+
+    const fmtEur = (n) => new Intl.NumberFormat("nl-BE", {
+      style: "currency",
+      currency: "EUR",
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    }).format(isFinite(n) ? n : 0);
+
+    const fmtEur0 = (n) => new Intl.NumberFormat("nl-BE", {
+      style: "currency",
+      currency: "EUR",
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0
+    }).format(isFinite(n) ? n : 0);
+
+    // Berekening van financieringskost via annuïteitenformule op het te financieren kapitaal
+    // (prijs - eerste factuur - restwaarde) over 'months' maanden aan jaarlijkse rentevoet 'annualRatePct'.
+    function calcRenting(price, months, downPct, buyoutPct, rateMode, annualRatePct, flatFeeMo, insMo, exitMonth = 0) {
+      const downAmt = price * (downPct / 100);
+      const buyoutAmt = price * (buyoutPct / 100);
+      const financedPrincipal = Math.max(0, price - downAmt - buyoutAmt);
+      const principalMo = financedPrincipal / months;
+
+      let finFeeMo = 0;
+      let totalFinFee = 0;
+      let impliedApr = 0;
+      let r = 0;
+
+      if (rateMode === "apr") {
+        r = Math.max(0, annualRatePct) / 100 / 12;
+        if (r > 0 && financedPrincipal > 0) {
+          const annuity = (financedPrincipal * r) / (1 - Math.pow(1 + r, -months));
+          finFeeMo = Math.max(0, annuity - principalMo);
+          totalFinFee = finFeeMo * months;
+        } else {
+          finFeeMo = 0;
+          totalFinFee = 0;
+        }
+        impliedApr = Math.max(0, annualRatePct);
+      } else {
+        finFeeMo = Math.max(0, flatFeeMo);
+        totalFinFee = finFeeMo * months;
+        // Benadering effectieve jaarrente op lineair dalend saldo (gemiddelde looptijd ≈ (months+1)/24 jaar)
+        const avgPrincipal = financedPrincipal / 2;
+        const years = months / 12;
+        impliedApr = (avgPrincipal > 0 && years > 0) ? ((totalFinFee / years) / avgPrincipal) * 100 : 0;
+      }
+
+      const monthlyEx = principalMo + finFeeMo + Math.max(0, insMo);
+      const paidMonths = Math.min(months, Math.max(0, Number(exitMonth || 0)));
+      let balanceAtExit = financedPrincipal;
+      if (rateMode === "apr" && r > 0) {
+        const paymentExInsurance = principalMo + finFeeMo;
+        balanceAtExit = Math.max(0, financedPrincipal * Math.pow(1 + r, paidMonths) - paymentExInsurance * ((Math.pow(1 + r, paidMonths) - 1) / r));
+      } else {
+        balanceAtExit = Math.max(0, financedPrincipal - principalMo * paidMonths);
+      }
+      const totalCollectedEx = downAmt + (monthlyEx * months) + buyoutAmt;
+      const grossDiffVsDirect = totalCollectedEx - price;
+      const netMarginExIns = grossDiffVsDirect - (Math.max(0, insMo) * months);
+
+      return {
+        downAmt,
+        buyoutAmt,
+        financedPrincipal,
+        principalMo,
+        finFeeMo,
+        totalFinFee,
+        insMo: Math.max(0, insMo),
+        totalIns: Math.max(0, insMo) * months,
+        monthlyEx,
+        totalCollectedEx,
+        grossDiffVsDirect,
+        netMarginExIns,
+        impliedApr,
+        balanceAtExit
+      };
+    }
+
+    let selectedMonths = 24;
+    let rateMode = "apr";
+
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+        if (btn.dataset.tab === "portfolio") updatePortfolio();
+        if (btn.dataset.tab === "contract") updateContract();
+      });
+    });
+
+    // Term buttons
+    document.querySelectorAll("#termButtons .seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#termButtons .seg-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedMonths = Number(btn.dataset.months);
+        updateOfferte();
+      });
+    });
+
+    // Rate mode buttons
+    document.querySelectorAll("#rateModeButtons .seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#rateModeButtons .seg-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        rateMode = btn.dataset.mode;
+        document.getElementById("aprInputGroup").style.display = rateMode === "apr" ? "grid" : "none";
+        document.getElementById("flatInputGroup").style.display = rateMode === "flat" ? "grid" : "none";
+        updateOfferte();
+      });
+    });
+
+    function getOfferteInputs() {
+      const title = document.getElementById("artTitle").value.trim() || "Kunstwerk";
+      const price = Math.max(0, Number(document.getElementById("artPrice").value) || 0);
+      const downPct = Math.min(100, Math.max(0, Number(document.getElementById("downPct").value) || 0));
+      const buyoutPctRaw = Math.max(0, Number(document.getElementById("buyoutPct").value) || 0);
+      const buyoutPct = Math.min(Math.max(0, buyoutPctRaw), Math.max(0, 100 - downPct));
+      const annualRate = Math.max(0, Number(document.getElementById("annualRate").value) || 0);
+      const flatFee = Math.max(0, Number(document.getElementById("feeMonthly").value) || 0);
+      const insMo = rateMode === "apr"
+        ? (Number(document.getElementById("insMonthly").value) || 0)
+        : (Number(document.getElementById("insMonthlyFlat").value) || 0);
+      const vat = Math.max(0, Number(document.getElementById("vatRate").value) || 0);
+      const exitMonth = Math.min(selectedMonths, Math.max(1, Number(document.getElementById("exitMonth").value) || 12));
+      return { title, price, downPct, buyoutPct, annualRate, flatFee, insMo, vat, exitMonth };
+    }
+
+    function updateOfferte() {
+      const inp = getOfferteInputs();
+      const res = calcRenting(
+        inp.price, selectedMonths, inp.downPct, inp.buyoutPct,
+        rateMode, inp.annualRate, inp.flatFee, inp.insMo, inp.exitMonth
+      );
+
+      const vatMult = 1 + inp.vat / 100;
+      const monthlyInc = res.monthlyEx * vatMult;
+
+      document.getElementById("kpiMonthlyEx").textContent = fmtEur(res.monthlyEx);
+      document.getElementById("kpiMonthlyInc").textContent = `Incl. ${inp.vat}% btw: ${fmtEur(monthlyInc)} / maand`;
+      document.getElementById("kpiDown").textContent = fmtEur(res.downAmt);
+      document.getElementById("kpiDownSub").textContent = `${inp.downPct}% eerste verhoogde factuur`;
+      document.getElementById("kpiBuyout").textContent = fmtEur(res.buyoutAmt);
+      document.getElementById("kpiBuyoutSub").textContent = `${inp.buyoutPct}% optie na ${selectedMonths} maanden`;
+      document.getElementById("kpiTotal").textContent = fmtEur(res.totalCollectedEx);
+
+      const sign = res.grossDiffVsDirect >= 0 ? "+" : "";
+      document.getElementById("kpiExtra").textContent =
+        `${sign}${fmtEur(res.grossDiffVsDirect)} t.o.v. koop (${sign}${fmtEur(res.netMarginExIns)} excl. verzekering)`;
+
+      document.getElementById("rateSummaryBadge").textContent =
+        `Impliciete rente: ${res.impliedApr.toFixed(1)}% / jr`;
+
+      const ruleBox = document.getElementById("rentingRuleBadge");
+      if (inp.buyoutPct >= 16) {
+        ruleBox.innerHTML = `<span class="badge badge-ok">Aankoopoptie boven 15% (${inp.buyoutPct}%) — kan passen bij renting, kwalificatie te toetsen</span>`;
+      } else {
+        ruleBox.innerHTML = `<span class="badge badge-warn">Aankoopoptie ≤ 15% (${inp.buyoutPct}%) — kan binnen leasingdefinitie vallen</span>`;
+      }
+
+      document.getElementById("breakdownBody").innerHTML = `
+        <tr>
+          <td>Eerste verhoogde factuur (${inp.downPct}%)</td>
+          <td class="num">${fmtEur(res.downAmt)}</td>
+          <td>Niet-terugbetaalbare betaling bij start/levering</td>
+        </tr>
+        <tr>
+          <td>Kapitaalaflossing per maand (${selectedMonths} mnd)</td>
+          <td class="num">${fmtEur(res.principalMo)} / mnd</td>
+          <td>Gespreid deel op gefinancierd saldo (${fmtEur(res.financedPrincipal)})</td>
+        </tr>
+        <tr>
+          <td>Financierings- &amp; servicevergoeding (${res.impliedApr.toFixed(1)}% / jr)</td>
+          <td class="num">${fmtEur(res.finFeeMo)} / mnd</td>
+          <td>Totaal over looptijd: ${fmtEur(res.totalFinFee)}</td>
+        </tr>
+        <tr>
+          <td>Verzekeringsvergoeding</td>
+          <td class="num">${fmtEur(res.insMo)} / mnd</td>
+          <td>Totaal over looptijd: ${fmtEur(res.totalIns)}</td>
+        </tr>
+        <tr>
+          <td><strong>Totale maandfactuur (excl. btw)</strong></td>
+          <td class="num"><strong>${fmtEur(res.monthlyEx)} / mnd</strong></td>
+          <td><strong>Incl. ${inp.vat}% btw: ${fmtEur(monthlyInc)} / mnd</strong></td>
+        </tr>
+        <tr>
+          <td>Aankoopoptie op einde (${inp.buyoutPct}%)</td>
+          <td class="num">${fmtEur(res.buyoutAmt)}</td>
+          <td>Optioneel na ${selectedMonths} maanden voor volle eigendom</td>
+        </tr>
+        <tr>
+          <td>Indicatief uitstaand kapitaal bij retour (maand ${inp.exitMonth})</td>
+          <td class="num">${fmtEur(res.balanceAtExit)}</td>
+          <td>Rekenkundige raming; geen contractuele afkoop- of schadevergoeding</td>
+        </tr>
+      `;
+
+      const terms = [12, 18, 24, 36];
+      document.getElementById("compareBody").innerHTML = terms.map((m) => {
+        const r = calcRenting(
+          inp.price, m, inp.downPct, inp.buyoutPct,
+          rateMode, inp.annualRate, inp.flatFee, inp.insMo
+        );
+        const diff = r.totalCollectedEx - inp.price;
+        const diffStr = (diff >= 0 ? "+" : "") + fmtEur(diff);
+        return `
+          <tr class="${m === selectedMonths ? "active-term" : ""}">
+            <td>${m} maanden</td>
+            <td class="num">${fmtEur0(r.downAmt)}</td>
+            <td class="num">${fmtEur(r.monthlyEx)}</td>
+            <td class="num">${fmtEur0(r.buyoutAmt)}</td>
+            <td class="num">${fmtEur0(r.totalCollectedEx)}</td>
+            <td class="num">${diffStr}</td>
+          </tr>
+        `;
+      }).join("");
+
+      if (document.getElementById("tab-contract").classList.contains("active")) {
+        updateContract();
+      }
+    }
+
+    function buildContractHTML() {
+      const inp = getOfferteInputs();
+      const res = calcRenting(
+        inp.price, selectedMonths, inp.downPct, inp.buyoutPct,
+        rateMode, inp.annualRate, inp.flatFee, inp.insMo, inp.exitMonth
+      );
+
+      const docType = escapeHTML(document.getElementById("docType").value);
+      const docRef = escapeHTML(document.getElementById("docRef").value.trim() || "RENT-2026-001");
+      const docDate = escapeHTML(document.getElementById("docDate").value || "2026-12-01");
+      const docPlace = escapeHTML(document.getElementById("docPlace").value.trim() || "Dendermonde");
+
+      const artistName = escapeHTML(document.getElementById("artistName").value.trim());
+      const managerName = escapeHTML(document.getElementById("managerName").value.trim());
+      const sellerVat = escapeHTML(document.getElementById("sellerVat").value.trim());
+      const sellerIban = escapeHTML(document.getElementById("sellerIban").value.trim());
+      const sellerAddr = escapeHTML(document.getElementById("sellerAddr").value.trim());
+
+      const clientCompany = escapeHTML(document.getElementById("clientCompany").value.trim());
+      const clientVat = escapeHTML(document.getElementById("clientVat").value.trim());
+      const clientSigner = escapeHTML(document.getElementById("clientSigner").value.trim());
+      const clientAddr = escapeHTML(document.getElementById("clientAddr").value.trim());
+      const courtDistrict = escapeHTML(document.getElementById("courtDistrict").value.trim());
+
+      const vatMult = 1 + inp.vat / 100;
+
+      return `
+        <div class="contract-header">
+          <div>
+            <div class="contract-doc-type">${docType}</div>
+            <div class="contract-title">Kunstwerk op Financiële Renting met Aankoopoptie</div>
+            <div style="font-size:12px; color:#52525b;">Uitsluitend voor professionele doeleinden (B2B — vennootschappen)</div>
+          </div>
+          <div style="text-align:right; font-size:12px;">
+            <div><strong>Referentie:</strong> ${docRef}</div>
+            <div><strong>Datum:</strong> ${docDate}</div>
+            <div><strong>Plaats:</strong> ${docPlace}</div>
+          </div>
+        </div>
+
+        <div class="contract-h2">Artikel 1 — Partijen</div>
+        <div class="parties-box">
+          <div class="party-card">
+            <div style="font-weight:800; margin-bottom:4px;">1. Verhuurder / Atelier</div>
+            <div><strong>Atelier &amp; kunstenares:</strong> ${artistName}</div>
+            <div><strong>Beheer / vertegenwoordiging:</strong> ${managerName}</div>
+            <div><strong>Adres &amp; contact:</strong> ${sellerAddr}</div>
+            <div><strong>Ondernemingsnr. / btw:</strong> ${sellerVat}</div>
+            <div><strong>IBAN:</strong> ${sellerIban}</div>
+          </div>
+          <div class="party-card">
+            <div style="font-weight:800; margin-bottom:4px;">2. Huurder / Klant (Vennootschap)</div>
+            <div><strong>Vennootschap:</strong> ${clientCompany}</div>
+            <div><strong>Maatschappelijke zetel:</strong> ${clientAddr}</div>
+            <div><strong>Ondernemingsnr. / btw:</strong> ${clientVat}</div>
+            <div><strong>Vertegenwoordigd door:</strong> ${clientSigner}</div>
+          </div>
+        </div>
+
+        <div class="contract-h2">Artikel 2 — Voorwerp en looptijd</div>
+        <p>
+          De Verhuurder geeft aan de Huurder, die aanvaardt, in financiële renting (met aankoopoptie) het volgende kunstwerk:
+          <strong>${escapeHTML(inp.title)}</strong> (referentiewaarde bij aanvang: <strong>${fmtEur(inp.price)}</strong> excl. btw).
+        </p>
+        <p>
+          De overeenkomst wordt aangegaan voor een vaste looptijd van <strong>${selectedMonths} maanden</strong>, ingaande op de datum van ondertekening of levering/ophanging. Het kunstwerk wordt uitsluitend aangewend voor professionele doeleinden binnen de bedrijfsruimten van de Huurder.
+        </p>
+
+        <div class="contract-h2">Artikel 3 — Financiële voorwaarden en betalingsschema</div>
+        <table class="summary-table">
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Moment / frequentie</th>
+              <th class="num">Excl. btw</th>
+              <th class="num">Incl. ${inp.vat}% btw</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Eerste verhoogde huurfactuur</strong> (${inp.downPct}%)</td>
+              <td>Bij levering / start overeenkomst</td>
+              <td class="num"><strong>${fmtEur(res.downAmt)}</strong></td>
+              <td class="num"><strong>${fmtEur(res.downAmt * vatMult)}</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Maandelijkse huurtermijn</strong> <em>(kapitaal + vergoeding ${res.impliedApr.toFixed(1)}% / jr + verzekering)</em></td>
+              <td>Maandelijks vooraf (${selectedMonths} maanden)</td>
+              <td class="num"><strong>${fmtEur(res.monthlyEx)}</strong></td>
+              <td class="num"><strong>${fmtEur(monthlyInc * 1)}</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Aankoopoptie / restwaarde</strong> (${inp.buyoutPct}%)</td>
+              <td>Bij afloop van de looptijd (maand ${selectedMonths})</td>
+              <td class="num"><strong>${fmtEur(res.buyoutAmt)}</strong></td>
+              <td class="num"><strong>${fmtEur(res.buyoutAmt * vatMult)}</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Totaal bij uitoefening aankoopoptie</strong></td>
+              <td>Over de volledige looptijd</td>
+              <td class="num"><strong>${fmtEur(res.totalCollectedEx)}</strong></td>
+              <td class="num"><strong>${fmtEur(res.totalCollectedEx * vatMult)}</strong></td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="font-size:12px; color:#52525b;">
+          Alle facturen zijn betaalbaar binnen 14 kalenderdagen na factuurdatum op rekening ${sellerIban} met vermelding van ${docRef}. Het gekozen btw-tarief (${inp.vat}%) is een invoerparameter en moet per prestatie en factuur juridisch worden bevestigd; het tarief voor een kunstwerkverkoop geldt niet automatisch voor verhuurtermijnen. Bij laattijdige betaling gelden de toepasselijke bepalingen van de Belgische wetgeving inzake betalingsachterstand bij handelstransacties. Eventuele contractuele forfaitaire vergoedingen en interestvoeten moeten afzonderlijk rechtsgeldig worden overeengekomen en mogen niet strijdig zijn met dwingend recht.
+        </p>
+
+        <div class="contract-h2">Artikel 4 — Eigendomsvoorbehoud en aankoopoptie</div>
+        <p>
+          Het kunstwerk blijft de exclusieve en onvervreemdbare eigendom van de Verhuurder (of de kunstenares) zolang de volledige overeenkomst, inclusief de eventuele aankoopoptie van <strong>${fmtEur(res.buyoutAmt)}</strong> excl. btw, niet integraal is voldaan. De Huurder mag het kunstwerk niet verpanden, doorverkopen, onderverhuren of verplaatsen zonder voorafgaande schriftelijke toestemming van de Verhuurder.
+        </p>
+        <p>
+          Op het einde van de looptijd (uiterlijk 15 dagen vóór maand ${selectedMonths}) kan de Huurder schriftelijk verklaren de aankoopoptie te lichten mits betaling van <strong>${fmtEur(res.buyoutAmt)}</strong> excl. btw, waarna de eigendom overgaat op de Huurder. Indien de optie niet tijdig wordt gelicht en betaald, wordt het kunstwerk op kosten en risico van de Huurder terugbezorgd of opgehaald in dezelfde staat als bij oplevering (behoudens normale slijtage).
+        </p>
+
+        <p><strong>Vervroegde teruggave:</strong> de in de simulatie vermelde retourmaand (${inp.exitMonth}) is uitsluitend informatief. Zij verleent op zichzelf geen recht op eenzijdige beëindiging en bepaalt geen definitieve afkoopsom. Een vervroegde beëindiging, eventuele vergoeding, terugnamekosten en de toestand waarin het werk moet worden terugbezorgd, moeten vooraf schriftelijk en afzonderlijk worden overeengekomen.</p>
+
+        <div class="contract-h2">Artikel 5 — Levering, ophanging, onderhoud en verzekering</div>
+        <p>
+          Levering en plaatsing gebeuren in onderling overleg op het opgegeven leveradres. De Huurder zorgt voor een geschikte, stabiele wand en vermijdt direct langdurig zonlicht, vocht of extreme warmtebronnen. Reiniging en herstellingen gebeuren uitsluitend in overleg met de Verhuurder.
+        </p>
+        <p>
+          In het maandbedrag is een verzekeringscomponent van <strong>${fmtEur(res.insMo)} / maand</strong> excl. btw opgenomen. Beschadiging, diefstal of verlies dient binnen 48 uur schriftelijk te worden gemeld; eventuele vrijstellingen of niet-gedekte schade ten gevolge van onzorgvuldig gebruik komen ten laste van de verantwoordelijke partij.
+        </p>
+
+        <div class="contract-h2">Artikel 6 — Toepasselijk recht en bevoegde rechtbank</div>
+        <p>
+          Deze overeenkomst wordt beheerst door het Belgisch recht. Elk geschil met betrekking tot de geldigheid, uitlegging of uitvoering van deze overeenkomst behoort tot de exclusieve bevoegdheid van de <strong>${courtDistrict}</strong>.
+        </p>
+
+        <p style="margin-top:14px;">
+          Opgemaakt in twee exemplaren te <strong>${docPlace}</strong> op <strong>${docDate}</strong>; elke partij erkent een getekend exemplaar te hebben ontvangen.
+        </p>
+
+        <p style="font-size:11px; color:#7a5a2c; border:1px solid #e8dcc8; background:#fbf7ef; padding:9px 11px; margin-top:16px;"><strong>Ontwerpdocument:</strong> dit model is een commercieel concept en geen juridisch gevalideerde overeenkomst. Laat de kwalificatie van de transactie, btw-behandeling, verzekeringsdekking, retourregeling en algemene voorwaarden controleren vóór ondertekening.</p>
+
+        <div class="sig-grid">
+          <div class="sig-box">
+            <div style="font-weight:800;">Voor de Verhuurder / Atelier</div>
+            <div style="font-size:12px; color:#52525b;">${artistName} — ${managerName}</div>
+            <div class="sig-line"></div>
+            <div style="font-size:11.5px; color:#52525b;">Handtekening + naam &amp; hoedanigheid + datum</div>
+          </div>
+          <div class="sig-box">
+            <div style="font-weight:800;">Voor de Huurder (Vennootschap)</div>
+            <div style="font-size:12px; color:#52525b;">${clientCompany} — ${clientSigner}</div>
+            <div class="sig-line"></div>
+            <div style="font-size:11.5px; color:#52525b;">Handtekening + naam &amp; hoedanigheid + datum</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateContract() {
+      document.getElementById("contractPaper").innerHTML = buildContractHTML();
+    }
+
+    // Export / print / copy actions
+    document.getElementById("goSignBtn").addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+      document.querySelector('.tab-btn[data-tab="contract"]').classList.add("active");
+      document.getElementById("tab-contract").classList.add("active");
+      updateContract();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("printPdfBtn").addEventListener("click", () => {
+      updateContract();
+      window.print();
+    });
+
+    document.getElementById("downloadHtmlDocBtn").addEventListener("click", () => {
+      updateContract();
+      const docRef = (document.getElementById("docRef").value.trim() || "contract").replace(/[^a-zA-Z0-9_-]/g, "_");
+      const fullHtml = `<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <title>${docRef} — Overeenkomst Financiële Renting</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #18181b; margin: 32px auto; max-width: 820px; padding: 0 20px; font-size: 13px; line-height: 1.55; }
+    .contract-header { display: flex; justify-content: space-between; border-bottom: 2px solid #18181b; padding-bottom: 14px; margin-bottom: 20px; }
+    .contract-doc-type { font-size: 10px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #9a6b26; }
+    .contract-title { font-size: 20px; font-weight: 800; margin: 3px 0 2px; }
+    .contract-h2 { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; margin: 18px 0 7px; padding-bottom: 3px; border-bottom: 1px solid #e4e4e7; }
+    .parties-box { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 10px 0 14px; }
+    .party-card { border: 1px solid #e4e4e7; border-radius: 8px; padding: 11px 13px; background: #fafafa; }
+    .summary-table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 12.5px; }
+    .summary-table th, .summary-table td { border: 1px solid #d4d4d8; padding: 7px 10px; text-align: left; }
+    .summary-table th.num, .summary-table td.num { text-align: right; }
+    .summary-table th { background: #f4f4f5; }
+    .sig-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
+    .sig-box { border: 1px solid #d4d4d8; border-radius: 8px; padding: 14px; background: #fcfcfc; }
+    .sig-line { border-bottom: 1px solid #52525b; height: 44px; margin: 10px 0 6px; }
+    @media print { body { margin: 0; max-width: 100%; } }
+  </style>
+</head>
+<body>
+${document.getElementById("contractPaper").innerHTML}
+</body>
+</html>`;
+      const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${docRef}-ondertekenbaar-document.html`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    });
+
+    document.getElementById("copyContractTextBtn").addEventListener("click", () => {
+      const text = document.getElementById("contractPaper").innerText.trim();
+      if (!navigator.clipboard?.writeText) { alert("Kopiëren wordt niet ondersteund in deze browser/context."); return; }
+      navigator.clipboard.writeText(text).then(() => {
+      const msg = document.getElementById("copiedMsg");
+      if (msg) {
+        msg.textContent = "Contracttekst gekopieerd!";
+        setTimeout(() => (msg.textContent = ""), 2500);
+      }
+      }).catch(() => alert("Kopiëren is mislukt. Controleer de browserrechten."));
+    });
+
+    document.getElementById("copyQuoteBtn").addEventListener("click", () => {
+      const inp = getOfferteInputs();
+      const res = calcRenting(
+        inp.price, selectedMonths, inp.downPct, inp.buyoutPct,
+        rateMode, inp.annualRate, inp.flatFee, inp.insMo, inp.exitMonth
+      );
+      const vatMult = 1 + inp.vat / 100;
+      const txt = [
+        `Voorstel Financiële Renting (B2B) — ${inp.title}`,
+        `Waarde kunstwerk: ${fmtEur(inp.price)} excl. btw`,
+        `Looptijd: ${selectedMonths} maanden (impliciete rente: ${res.impliedApr.toFixed(1)}% / jaar)`,
+        `• Eerste verhoogde factuur (${inp.downPct}%): ${fmtEur(res.downAmt)} excl. btw (${fmtEur(res.downAmt * vatMult)} incl. ${inp.vat}% btw)`,
+        `• Maandelijkse termijn (${selectedMonths}x): ${fmtEur(res.monthlyEx)} excl. btw (${fmtEur(res.monthlyEx * vatMult)} incl. ${inp.vat}% btw)`,
+        `• Aankoopoptie op einde (${inp.buyoutPct}%): ${fmtEur(res.buyoutAmt)} excl. btw (${fmtEur(res.buyoutAmt * vatMult)} incl. ${inp.vat}% btw)`
+      ].join("\n");
+
+      if (!navigator.clipboard?.writeText) { alert("Kopiëren wordt niet ondersteund in deze browser/context."); return; }
+      navigator.clipboard.writeText(txt).then(() => {
+        const msg = document.getElementById("copiedMsg");
+        msg.textContent = "Klantofferte gekopieerd!";
+        setTimeout(() => (msg.textContent = ""), 2500);
+      }).catch(() => alert("Kopiëren is mislukt. Controleer de browserrechten."));
+    });
+
+    // Portfolio simulator
+    function updatePortfolio() {
+      const count = Math.min(100, Math.max(1, Number(document.getElementById("portCount").value) || 10));
+      const price = Math.max(0, Number(document.getElementById("portPrice").value) || 5000);
+      const months = Number(document.getElementById("portMonths").value) || 24;
+      const rate = Math.max(0, Number(document.getElementById("portRate").value) || 8);
+      const downPct = Math.min(100, Math.max(0, Number(document.getElementById("downPct").value) || 0));
+      const buyoutPct = Math.min(Math.max(0, Number(document.getElementById("buyoutPct").value) || 0), Math.max(0, 100 - downPct));
+      const insMo = Number(document.getElementById("insMonthly").value) || 15;
+
+      let buyouts = Math.min(count, Math.max(0, Number(document.getElementById("portBuyouts").value) || 0));
+      let returned = Math.min(count, Math.max(0, Number(document.getElementById("portReturned").value) || 0));
+      if (buyouts + returned > count) {
+        returned = Math.max(0, count - buyouts);
+        document.getElementById("portReturned").value = returned;
+      }
+      const remainingFull = Math.max(0, count - buyouts - returned);
+
+      const single = calcRenting(price, months, downPct, buyoutPct, "apr", rate, 0, insMo);
+      const day1Total = single.downAmt * count;
+      const monthlyAllStart = single.monthlyEx * count;
+
+      const returnAt = Math.min(12, months);
+      const fullTermWorks = buyouts + remainingFull;
+
+      let cashFromFull = fullTermWorks * (single.monthlyEx * months) + buyouts * single.buyoutAmt;
+      let cashFromReturned = returned * (single.monthlyEx * returnAt);
+      let grandTotal = day1Total + cashFromFull + cashFromReturned;
+
+      document.getElementById("pDay1").textContent = fmtEur0(day1Total);
+      document.getElementById("pMonthly").textContent = `${fmtEur0(monthlyAllStart)} / mnd`;
+      document.getElementById("pMonthlySub").textContent = `Bij ${count} actieve werken`;
+      document.getElementById("pBuyoutTot").textContent = fmtEur0(single.buyoutAmt * buyouts);
+      document.getElementById("pBuyoutSub").textContent = `Bij ${buyouts} overnames op maand ${months}`;
+      document.getElementById("pGrandTot").textContent = fmtEur0(grandTotal);
+      document.getElementById("pReturnedInfo").textContent =
+        `${returned} werk(en) retour na mnd ${returnAt} • ${remainingFull} zonder optie`;
+
+      document.getElementById("portNote").innerHTML =
+        `Totale cataloguswaarde: <strong>${fmtEur0(count * price)}</strong> excl. btw. Bij ${returned} teruggegeven werk(en) na maand ${returnAt} komen die werken opnieuw beschikbaar voor verhuur of verkoop.`;
+
+      drawChart(months, single.monthlyEx, single.buyoutAmt, fullTermWorks, returned, returnAt, buyouts);
+    }
+
+    function drawChart(months, monthlyEx, buyoutAmt, fullTermWorks, returned, returnAt, buyouts) {
+      const canvas = document.getElementById("cashChart");
+      const ctx = canvas.getContext("2d");
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      const w = rect.width || 680;
+      const h = 250;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+
+      const horizon = Math.max(months, 24);
+      const series = [];
+      for (let m = 1; m <= horizon; m++) {
+        let val = 0;
+        if (m <= months) {
+          const activeReturned = (m <= returnAt) ? returned : 0;
+          val += (fullTermWorks + activeReturned) * monthlyEx;
+        }
+        if (m === months) {
+          val += buyouts * buyoutAmt;
+        }
+        series.push(val);
+      }
+
+      const maxVal = Math.max(100, ...series) * 1.12;
+      const padL = 62, padR = 16, padT = 18, padB = 30;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+
+      ctx.strokeStyle = "#e4e4e7";
+      ctx.lineWidth = 1;
+      ctx.fillStyle = "#71717a";
+      ctx.font = "11px sans-serif";
+      for (let i = 0; i <= 4; i++) {
+        const y = padT + plotH - (i / 4) * plotH;
+        ctx.beginPath();
+        ctx.moveTo(padL, y);
+        ctx.lineTo(w - padR, y);
+        ctx.stroke();
+        const labelVal = (i / 4) * maxVal;
+        ctx.fillText("€" + Math.round(labelVal).toLocaleString("nl-BE"), 4, y + 4);
+      }
+
+      const barW = Math.max(4, (plotW / horizon) * 0.65);
+      const stepX = plotW / horizon;
+      for (let i = 0; i < horizon; i++) {
+        const barH = (series[i] / maxVal) * plotH;
+        const x = padL + i * stepX + (stepX - barW) / 2;
+        const y = padT + plotH - barH;
+        ctx.fillStyle = (i + 1 === months && buyouts > 0) ? "#9a6b26" : "#1e293b";
+        ctx.fillRect(x, y, barW, barH);
+
+        if ((i + 1) % 3 === 0 || i === 0) {
+          ctx.fillStyle = "#71717a";
+          ctx.fillText("M" + (i + 1), x, h - 10);
+        }
+      }
+    }
+
+    ["artTitle", "artPrice", "downPct", "buyoutPct", "annualRate", "feeMonthly", "insMonthly", "insMonthlyFlat", "vatRate", "exitMonth"]
+      .forEach((id) => document.getElementById(id).addEventListener("input", updateOfferte));
+
+    ["docType", "docRef", "docDate", "docPlace", "artistName", "managerName", "sellerVat", "sellerIban", "sellerAddr", "clientCompany", "clientVat", "clientSigner", "clientAddr", "courtDistrict"]
+      .forEach((id) => document.getElementById(id).addEventListener("input", updateContract));
+
+    ["portCount", "portPrice", "portMonths", "portRate", "portBuyouts", "portReturned", "downPct", "buyoutPct", "insMonthly"]
+      .forEach((id) => document.getElementById(id).addEventListener("input", updatePortfolio));
+
+    updateOfferte();
+    updateContract();
+    updatePortfolio();
+    window.addEventListener("resize", () => { if (document.getElementById("tab-portfolio").classList.contains("active")) updatePortfolio(); });
+  </script>
+</body>
+</html>
